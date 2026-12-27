@@ -49,10 +49,10 @@ class TeamListVisualizer : Visualizer {
             TileListOptionData(prop),
             Swatches,
             SwatchIcon,
-            titleKey = "Select teams",
-            searchPlaceholderKey = "Search teams",
-            emptyKey = "No matching teams",
-            unavailableKey = "Unknown team",
+            titleKey = "teamcolors.config.blacklist.select_teams",
+            searchPlaceholderKey = "teamcolors.config.blacklist.search_teams",
+            emptyKey = "teamcolors.config.blacklist.no_matching_teams",
+            unavailableKey = "teamcolors.config.blacklist.unknown_team",
         )
     }
 

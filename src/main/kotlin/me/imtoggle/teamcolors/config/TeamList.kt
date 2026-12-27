@@ -12,5 +12,5 @@ annotation class TeamList(
     val subcategory: String = "General",
     val maxEntries: Int = 0,
     val reorderable: Boolean = false,
-    val addText: String = "Choose teams",
+    val addText: String = "teamcolors.config.blacklist.add_text",
 )
