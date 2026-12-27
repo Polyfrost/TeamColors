@@ -1,8 +1,6 @@
 package me.imtoggle.teamcolors.config
 
-import me.imtoggle.teamcolors.util.capitalize
 import me.imtoggle.teamcolors.util.refreshList
-import me.imtoggle.teamcolors.util.toTitleCase
 import me.imtoggle.teamcolors.util.updateCategory
 import me.imtoggle.teamcolors.util.updateColorMap
 import me.imtoggle.teamcolors.util.updateIndividual
@@ -26,18 +24,18 @@ object ModConfig : Config("teamcolors.json", "/assets/teamcolors/icon.png", "Tea
     var categoriesConfig = listOf(hitboxCategory, nametagCategory)
 
     @TeamList(
-        title = "Blacklist",
-        description = "Exclude teams",
-        category = "Advanced"
+        title = "teamcolors.config.blacklist",
+        description = "teamcolors.config.blacklist.description",
+        category = "teamcolors.config.category.advanced"
     )
     var blacklist = emptyArray<String>()
 
     //? if = 1.8.9 {
     /*@RadioButton(
-        title = "Prefix Color",
-        description = "May require a rejoin after toggling.",
-        category = "Advanced",
-        options = ["First", "Last"]
+        title = "teamcolors.config.prefix_mode",
+        description = "teamcolors.config.prefix_mode.description",
+        category = "teamcolors.config.category.advanced",
+        options = ["teamcolors.config.prefix_mode.option.first", "teamcolors.config.prefix_mode.option.last"]
     )
     var prefixMode = 0
     *///? }
@@ -93,12 +91,12 @@ object ModConfig : Config("teamcolors.json", "/assets/teamcolors/icon.png", "Tea
             collector.handle(t, category, 0)
             val enabled = t.getProp("enabled") as Property<Boolean>
             category.global.forEach { (id, entry) ->
-                handleGroup(t, collector, enabled, category.preview, id, id.capitalize(), entry) {
+                handleGroup(t, collector, enabled, category.preview, id, "teamcolors.config.$id", entry) {
                     updateCategory(category)
                 }
             }
             category.individual.forEach { (id, entry) ->
-                handleGroup(t, collector, enabled, category.preview, id, id.toTitleCase(), entry) {
+                handleGroup(t, collector, enabled, category.preview, id, "teamcolors.config.color.${id.lowercase()}", entry) {
                     updateIndividual(category, entry.vanillaColor, entry)
                 }
             }
@@ -112,7 +110,7 @@ object ModConfig : Config("teamcolors.json", "/assets/teamcolors/icon.png", "Tea
                 }
                 node.id = null
                 node.id = "${category.id}_${id}"
-                node.category = category.name
+                node.category = "teamcolors.config.category.${category.id}"
                 tree.put(node)
             }
         }

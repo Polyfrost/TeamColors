@@ -6,5 +6,5 @@ import org.polyfrost.oneconfig.api.config.v1.annotations.Option
 @Retention(AnnotationRetention.RUNTIME)
 @Target(AnnotationTarget.FIELD)
 annotation class PreviewOption(
-    val title: String = "Color Preview"
+    val title: String = "teamcolors.config.color_preview"
 )

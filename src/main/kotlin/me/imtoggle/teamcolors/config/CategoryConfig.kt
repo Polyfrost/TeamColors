@@ -9,7 +9,7 @@ class CategoryConfig(val id: String) {
     val name = id.capitalize()
 
     @Switch(
-        title = "Enabled"
+        title = "teamcolors.config.enabled"
     )
     var enabled = true
 

@@ -7,8 +7,8 @@ import org.polyfrost.oneconfig.api.config.v1.annotations.Slider
 class ConfigEntry {
 
     @RadioButton(
-        title = "Mode",
-        options = ["Multiplier", "Absolute"]
+        title = "teamcolors.config.mode",
+        options = ["teamcolors.config.mode.option.multiplier", "teamcolors.config.mode.option.absolute"]
     )
     var mode = 0
 

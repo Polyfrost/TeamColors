@@ -7,12 +7,12 @@ import org.polyfrost.oneconfig.api.config.v1.annotations.Color
 class ColorConfig(val vanillaColor: Int) {
 
     @Checkbox(
-        title = "Override Global Settings"
+        title = "teamcolors.config.override_global"
     )
     var overrideGlobal = false
 
     @Color(
-        title = "Color",
+        title = "teamcolors.config.color",
         alpha = false
     )
     var color = PolyColor(vanillaColor)
