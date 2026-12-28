@@ -17,8 +17,13 @@ import me.imtoggle.teamcolors.util.vanillaColors
 import org.polyfrost.oneconfig.api.config.v1.Property
 import org.polyfrost.oneconfig.api.config.v1.Visualizer
 import org.polyfrost.oneconfig.internal.ui.api.settings.TileListOptionData
-import org.polyfrost.oneconfig.internal.ui.components.picker.PickerEntry
+//? if > 1.21.1 && < 1.21.11 {
+/*import org.polyfrost.oneconfig.internal.ui.components.picker.PickerEntry
 import org.polyfrost.oneconfig.internal.ui.components.picker.PickerTileIcon
+*///?} else {
+import org.polyfrost.oneconfig.api.ui.v1.components.PickerEntry
+import org.polyfrost.oneconfig.api.ui.v1.components.PickerTileIcon
+//?}
 import org.polyfrost.oneconfig.internal.ui.components.settings.TileListOption
 import org.polyfrost.oneconfig.api.ui.v1.theme.OneConfigTheme
 
