@@ -20,6 +20,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.polyfrost.compose.render.PolyColor;
+//? if = 1.8.9 {
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
+//? }
 //? if >= 1.21.5 {
 import net.minecraft.client.renderer.entity.state.HitboxRenderState;
 //? }
@@ -98,15 +103,18 @@ public class EntityRendererMixin {
     }
     *///? } elif = 1.8.9 {
     /*@WrapOperation(method = "renderNameTag(Lnet/minecraft/world/entity/Entity;Ljava/lang/String;DDDI)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/render/vertex/BufferBuilder;color(FFFF)Lnet/minecraft/client/render/vertex/BufferBuilder;"))
-    private net.minecraft.client.render.vertex.BufferBuilder setNametag(net.minecraft.client.render.vertex.BufferBuilder instance, float r, float g, float b, float a, Operation<net.minecraft.client.render.vertex.BufferBuilder> original, @Local(argsOnly = true) Entity entity) {
-        RenderUtil.tagColor = null;
-        if (ModConfig.INSTANCE.getNametagCategory().isEnabled()) {
-            ColorEntry entry = Util.getColorEntry(entity);
-            if (entry != null) {
-                PolyColor color = entry.getNametagColor();
-                RenderUtil.tagColor = color.getArgb();
-                return original.call(instance, color.getRedF(), color.getGreenF(), color.getBlueF(), a);
+    private net.minecraft.client.render.vertex.BufferBuilder setNametag(net.minecraft.client.render.vertex.BufferBuilder instance, float r, float g, float b, float a, Operation<net.minecraft.client.render.vertex.BufferBuilder> original, @Local(argsOnly = true) Entity entity, @Share("tagColor") LocalRef<PolyColor> tagColor, @Share("tagColorResolved") LocalBooleanRef tagColorResolved) {
+        if (!tagColorResolved.get()) {
+            tagColorResolved.set(true);
+            if (ModConfig.INSTANCE.getNametagCategory().isEnabled()) {
+                ColorEntry entry = Util.getColorEntry(entity);
+                if (entry != null) tagColor.set(entry.getNametagColor());
             }
+            RenderUtil.tagColor = tagColor.get() == null ? null : tagColor.get().getArgb();
+        }
+        PolyColor color = tagColor.get();
+        if (color != null) {
+            return original.call(instance, color.getRedF(), color.getGreenF(), color.getBlueF(), a);
         }
         return original.call(instance, r, g, b, a);
     }
