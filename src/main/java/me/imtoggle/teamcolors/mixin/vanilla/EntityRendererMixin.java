@@ -20,13 +20,12 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 /*import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import org.polyfrost.compose.render.PolyColor;
-//? if = 1.8.9 {
+//? if <= 1.21.1 {
 import com.llamalad7.mixinextras.sugar.Share;
-import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 //? }
-//? if = 1.21.1 {
-import org.spongepowered.asm.mixin.injection.ModifyVariable;
+//? if = 1.8.9 {
+import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 //? }
 //? if >= 1.21.5 {
 import net.minecraft.client.renderer.entity.state.HitboxRenderState;
@@ -78,13 +77,6 @@ public class EntityRendererMixin {
     }
     *///? }
 
-    //? if = 1.21.1 {
-    /*@ModifyVariable(method = "renderNameTag", at = @At("HEAD"), argsOnly = true)
-    private Component packNametag(Component component, @Local(argsOnly = true) Entity entity) {
-        return ModConfig.INSTANCE.getNametagCategory().isEnabled() ? Util.pack(component, entity) : component;
-    }
-    *///? }
-
     //? if > 1.8.9 && <= 1.21.8 {
     /*//~ if < 1.21.8 ')V' -> ')I'
     @WrapOperation(method = "renderNameTag", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font;drawInBatch(Lnet/minecraft/network/chat/Component;FFIZLorg/joml/Matrix4f;Lnet/minecraft/client/renderer/MultiBufferSource;Lnet/minecraft/client/gui/Font$DisplayMode;II)V"))
@@ -92,7 +84,17 @@ public class EntityRendererMixin {
     private void setNametagColor(
             //~ if < 1.21.8 'Void' -> 'Integer'
             Font instance, Component component, float f, float g, int i, boolean bl, Matrix4f matrix4f, MultiBufferSource multiBufferSource, Font.DisplayMode displayMode, int j, int k, Operation<Void> original
+            //? if = 1.21.1 {
+            /^, @Local(argsOnly = true) Entity entity, @Share("packedTag") LocalRef<Component> packedTag
+            ^///? }
     ) {
+        //? if = 1.21.1 {
+        /^if (packedTag.get() == null) {
+            boolean pack = ModConfig.INSTANCE.getNametagCategory().isEnabled() && !(component instanceof TagComponent);
+            packedTag.set(pack ? Util.pack(component, entity) : component);
+        }
+        component = packedTag.get();
+        ^///? }
         RenderUtil.tagColor = null;
         if (component instanceof TagComponent tagComponent) {
             RenderUtil.tagColor = tagComponent.getNametagColor();
