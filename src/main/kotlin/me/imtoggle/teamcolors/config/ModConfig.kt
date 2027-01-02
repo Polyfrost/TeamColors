@@ -9,7 +9,6 @@ import me.imtoggle.teamcolors.util.updateIndividual
 import org.polyfrost.oneconfig.api.config.v1.Config
 import org.polyfrost.oneconfig.api.config.v1.Property
 import org.polyfrost.oneconfig.api.config.v1.Tree
-import org.polyfrost.oneconfig.api.config.v1.addDependency
 import org.polyfrost.oneconfig.api.config.v1.annotations.Include
 import org.polyfrost.oneconfig.api.config.v1.annotations.RadioButton
 import org.polyfrost.oneconfig.api.config.v1.collect.impl.OneConfigCollector
@@ -82,7 +81,7 @@ object ModConfig : Config("teamcolors.json", "/assets/teamcolors/icon.png", "Tea
                 }
             }
             if (src is ColorConfig) {
-                this.addDependency("color", "overrideGlobal")
+                getProp("color").addDisplayCondition(getProp("overrideGlobal") as Property<Boolean>, false)
             }
             tree.put(this)
         }
