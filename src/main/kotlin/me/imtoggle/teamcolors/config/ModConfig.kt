@@ -80,6 +80,9 @@ object ModConfig : Config("teamcolors.json", "/assets/teamcolors/icon.png", "Tea
                     return@addCallback false
                 }
             }
+            if (src is ColorConfig) {
+                getProp("color").addDisplayCondition(getProp("overrideGlobal") as Property<Boolean>, false)
+            }
             tree.put(this)
         }
     }
